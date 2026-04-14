@@ -1,0 +1,53 @@
+[package]
+name = "ccc"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Cloud-model Command Center — manage and switch between LLM credentials"
+license = "MIT"
+repository = "https://github.com/Ghostwritten/ccc"
+homepage = "https://github.com/Ghostwritten/ccc"
+authors = ["Ghostwritten"]
+keywords = ["cli", "llm", "credentials", "anthropic", "openai"]
+categories = ["command-line-utilities"]
+readme = "README.md"
+
+[[bin]]
+name = "ccc"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+# HTTP
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# UI / Formatting
+tabled = { version = "0.17", features = ["ansi"] }
+indicatif = "0.17"
+colored = "2"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Async trait
+async-trait = "0.1"
+
+# Misc
+chrono = "0.4"
+dirs = "6"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

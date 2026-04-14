@@ -1,0 +1,23 @@
+/target
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.iml
+
+# Environment / Secrets
+.env
+.env.*
+
+# Misc
+*.log
+*.bak
+*.tmp
